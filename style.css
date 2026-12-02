@@ -1,0 +1,369 @@
+:root {
+    --ink: #183c40;
+    --teal: #075e60;
+    --teal-dark: #103f43;
+    --mint: #e4f3ec;
+    --peach: #ffbc93;
+    --paper: #fffefb;
+    --line: #cbdcd5;
+    --muted: #496765;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.55;
+    background:
+        radial-gradient(ellipse at top right, #fbe3cd, transparent 38rem),
+        linear-gradient(135deg, #e5f3ed, #f7f7ef 70%);
+}
+
+/* Shared navigation */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 14px max(5%, calc((100% - 1080px) / 2));
+    color: white;
+    background: var(--teal-dark);
+    border-bottom: 4px solid var(--peach);
+}
+
+/* Decorative pulse */
+nav::before {
+    content: "";
+    width: 52px;
+    height: 28px;
+    margin-right: 8px;
+    background: #a6eacb;
+    clip-path: polygon(
+        0 50%, 25% 50%, 34% 30%, 43% 69%, 55% 0,
+        65% 78%, 74% 50%, 100% 50%, 100% 60%, 78% 60%,
+        63% 100%, 55% 29%, 44% 96%, 33% 49%, 29% 60%, 0 60%
+    );
+}
+
+nav a {
+    padding: 8px 10px;
+    border-radius: 7px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: #23575a;
+}
+
+nav form {
+    margin: 0 0 0 auto;
+}
+
+/* Main panel */
+main {
+    width: min(1080px, calc(100% - 32px));
+    margin: clamp(24px, 6vw, 64px) auto;
+    padding: clamp(20px, 4vw, 48px);
+    overflow-x: auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--teal);
+    border-radius: 20px;
+    box-shadow: 0 14px 36px rgb(26 66 57 / 9%);
+}
+
+h1, h2 {
+    color: var(--teal-dark);
+    line-height: 1.15;
+}
+
+h1 {
+    margin: 0 0 24px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+    letter-spacing: -0.04em;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 5px;
+    margin-top: 14px;
+    border-radius: 4px;
+    background: var(--peach);
+}
+
+h2 {
+    margin: 36px 0 18px;
+    font-size: 1.5rem;
+}
+
+a {
+    color: var(--teal);
+    text-underline-offset: 3px;
+}
+
+/* Forms */
+label {
+    display: inline-block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+input:not([type="hidden"]), select {
+    width: min(100%, 420px);
+    min-height: 44px;
+    padding: 10px 13px;
+    color: var(--ink);
+    background: white;
+    border: 1px solid #859e95;
+    border-radius: 8px;
+    font: inherit;
+}
+
+button {
+    min-height: 42px;
+    padding: 9px 18px;
+    color: white;
+    background: var(--teal);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--teal-dark);
+}
+
+nav button {
+    color: var(--ink);
+    background: var(--peach);
+    border-radius: 24px;
+}
+
+nav button:hover {
+    background: #ffd1b5;
+}
+
+:focus-visible {
+    outline: 3px solid #287ec4;
+    outline-offset: 3px;
+}
+
+/* Users table */
+table {
+    width: 100%;
+    margin: 30px 0;
+    border-spacing: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    color: white;
+    background: var(--teal-dark);
+    font-size: 0.9rem;
+}
+
+td {
+    border-bottom: 1px solid var(--line);
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:nth-child(even) {
+    background: #f2f7f3;
+}
+
+tbody tr:hover {
+    background: var(--mint);
+}
+
+td form {
+    margin: 0 0 5px;
+}
+
+td button {
+    min-height: 34px;
+    padding: 5px 11px;
+    color: var(--teal-dark);
+    background: white;
+    border-color: #8ba99c;
+    font-size: 0.9rem;
+}
+
+td button:hover {
+    color: white;
+    background: var(--teal);
+}
+
+td a {
+    font-size: 0.9rem;
+}
+
+
+
+[role="alert"], [role="status"] {
+    padding: 12px 16px;
+    border-radius: 8px;
+}
+
+[role="alert"] {
+    color: #812d25;
+    background: #ffebe5;
+}
+
+[role="status"] {
+    color: #1c5a40;
+    background: var(--mint);
+}
+
+/* Give short forms a comfortable width */
+main:has(input[autocomplete="current-password"]),
+main:has(input[name="confirmation"]) {
+    max-width: 520px;
+}
+
+.weather-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: 32px;
+    padding: clamp(24px, 4vw, 40px);
+    color: #fffaf2;
+    background: linear-gradient(115deg, #103f43, #125759);
+    border-radius: 18px;
+}
+
+/* Decorative sunset */
+.weather-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -22px;
+    bottom: -76px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: linear-gradient(155deg, #ffd5a6, #f39c72);
+    box-shadow:
+        0 0 0 16px rgb(255 213 166 / 10%),
+        0 0 0 34px rgb(255 213 166 / 6%);
+}
+
+.weather-content {
+    position: relative;
+    padding-right: 155px;
+}
+
+.weather-card h2 {
+    margin: 0;
+    color: #cbe7dd;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* Overrides the shared status-message style inside this card */
+.weather-card #weather-result {
+    margin: 10px 0 22px;
+    padding: 0;
+    color: #fffaf2;
+    background: transparent;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.weather-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+}
+
+.weather-actions button {
+    padding: 8px 16px;
+    color: #163f40;
+    background: #ffcca4;
+    border-radius: 24px;
+}
+
+.weather-actions button:hover {
+    background: #ffddc2;
+}
+
+.weather-actions button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.weather-actions small,
+.weather-actions a {
+    color: #d6ece5;
+}
+
+@media (max-width: 600px) {
+    .weather-content {
+        padding-right: 0;
+    }
+
+    .weather-card::before {
+        width: 90px;
+        height: 90px;
+        right: -48px;
+        bottom: -48px;
+    }
+
+    .weather-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+@media (max-width: 600px) {
+    nav {
+        padding: 10px 12px;
+        gap: 4px;
+    }
+
+    nav::before {
+        width: 30px;
+        margin-right: 2px;
+    }
+
+    nav a, nav button {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    main {
+        width: calc(100% - 20px);
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    th, td {
+        padding: 9px;
+    }
+}
