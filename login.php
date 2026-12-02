@@ -41,10 +41,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hospital Login</title>
- <link rel="stylesheet" href="style.css">
+    <?php require __DIR__ . '/theme-head.php'; ?>
 </head>
 <body>
     <main>
+        <?php require __DIR__ . '/theme-toggle.php'; ?>
         <h1>Hospital Login</h1>
 
         <?php if ($error !== ''): ?>

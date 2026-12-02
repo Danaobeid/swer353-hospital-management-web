@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reset password</title>
-    <link rel="stylesheet" href="style.css">
+    <?php require __DIR__ . '/theme-head.php'; ?>
 </head>
 <body>
     <?php require __DIR__ . '/nav.php'; ?>

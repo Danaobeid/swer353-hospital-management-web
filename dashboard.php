@@ -7,7 +7,10 @@ require_once __DIR__ . '/auth.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hospital Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+    <?php require __DIR__ . '/theme-head.php'; ?>
+    <link rel="stylesheet" href="weather.css">
+    <link rel="stylesheet" href="hospital_services.css">
+    <script src="weather.js" defer></script>
 </head>
 <body>
     <?php require __DIR__ . '/nav.php'; ?>
@@ -17,67 +20,30 @@ require_once __DIR__ . '/auth.php';
         <p>Welcome, <?= htmlspecialchars($_SESSION['full_name']) ?></p>
         <p>Role: <?= htmlspecialchars($_SESSION['role']) ?></p>
 
-      <section class="weather-card" aria-labelledby="weather-title">
-    <div class="weather-content">
-        <h2 id="weather-title">Bethlehem weather</h2>
+        <?php require __DIR__ . '/hospital_services_links.php'; ?>
 
-        <p id="weather-result" role="status" aria-live="polite">
-            Loading current weather…
-        </p>
-
-        <div class="weather-actions">
-            <button id="refresh-weather" type="button">Refresh weather</button>
-            <small>
-                Weather data by
-                <a href="https://open-meteo.com/">Open-Meteo</a>
-            </small>
-        </div>
-    </div>
-</section>
+        <section class="beth-weather" aria-labelledby="weather-title">
+            <div class="beth-weather__scene" aria-hidden="true">
+                <div class="beth-weather__sun"></div>
+                <div class="beth-weather__moon"></div>
+                <div class="beth-weather__stars"></div>
+                <div class="beth-weather__cloud"></div>
+            </div>
+            <div class="beth-weather__content">
+                <h2 id="weather-title">Bethlehem weather</h2>
+                <p class="beth-weather__phase" id="weather-phase"></p>
+                <p class="beth-weather__reading" id="weather-temperature">—</p>
+                <p class="beth-weather__details">
+                    <span id="weather-condition"></span>
+                    <span id="weather-humidity"></span>
+                </p>
+                <p class="beth-weather__status" id="weather-status" role="status">Loading current weather…</p>
+                <div class="beth-weather__actions">
+                    <button id="refresh-weather" type="button">Refresh weather</button>
+                    <small>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a></small>
+                </div>
+            </div>
+        </section>
     </main>
-
-    <script>
-        const weatherResult = document.getElementById('weather-result');
-        const refreshButton = document.getElementById('refresh-weather');
-
-        async function loadWeather() {
-            refreshButton.disabled = true;
-            weatherResult.textContent = 'Loading current weather…';
-
-            const url = new URL('https://api.open-meteo.com/v1/forecast');
-            url.searchParams.set('latitude', '31.7054');
-            url.searchParams.set('longitude', '35.2024');
-            url.searchParams.set('current', 'temperature_2m,relative_humidity_2m');
-
-            try {
-                const response = await fetch(url, {
-                    signal: AbortSignal.timeout(10000)
-                });
-
-                if (!response.ok) {
-                    throw new Error('Weather request failed');
-                }
-
-                const data = await response.json();
-                const temperature = data.current?.temperature_2m;
-                const humidity = data.current?.relative_humidity_2m;
-
-                if (!Number.isFinite(temperature) || !Number.isFinite(humidity)) {
-                    throw new Error('Weather data is incomplete');
-                }
-
-                weatherResult.textContent =
-                    `Temperature: ${temperature} °C · Humidity: ${humidity}%`;
-            } catch {
-                weatherResult.textContent =
-                    'Weather is unavailable. Please try again.';
-            } finally {
-                refreshButton.disabled = false;
-            }
-        }
-
-        refreshButton.addEventListener('click', loadWeather);
-        loadWeather();
-    </script>
 </body>
 </html>

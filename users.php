@@ -111,7 +111,7 @@ $availableDoctors = mysqli_query($conn, $doctorsSql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Manage Users</title>
-    <link rel="stylesheet" href="style.css">
+    <?php require __DIR__ . '/theme-head.php'; ?>
 </head>
 
 
