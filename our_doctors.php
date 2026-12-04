@@ -8,7 +8,7 @@
 
     <title>Our Doctors</title>
 
-    <link rel="stylesheet" href="style.css">
+    <?php require __DIR__ . '/theme-head.php'; ?>
 
     <style>
         .doctors-grid {
@@ -21,9 +21,9 @@
         }
 
         .doctor-card {
-            background: #ffffff;
-            border: 1px solid #d5e3df;
-            border-top: 4px solid #075e63;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--teal);
             border-radius: 12px;
             padding: 24px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
@@ -31,7 +31,7 @@
 
         .doctor-card h2 {
             font-size: 21px;
-            color: #103e43;
+            color: var(--teal-dark);
             margin-bottom: 12px;
         }
 
@@ -43,8 +43,8 @@
             width: 55px;
             height: 55px;
             border-radius: 50%;
-            background: #e5f1ed;
-            color: #075e63;
+            background: var(--mint);
+            color: var(--teal);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -65,7 +65,16 @@
             padding: 20px 10%;
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
             align-items: center;
+        }
+
+        .public-nav-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
         }
 
         .public-nav a {
@@ -88,9 +97,10 @@
     <header class="public-nav">
         <a href="our_doctors.php">Hospital</a>
 
-        <a href="login.php" class="login-link">
-            Login
-        </a>
+        <div class="public-nav-actions">
+            <?php require __DIR__ . '/theme-toggle.php'; ?>
+            <a href="login.php" class="login-link">Login</a>
+        </div>
     </header>
 
     <main>
