@@ -1,0 +1,64 @@
+.hospital-service-links,
+.service-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+}
+
+.hospital-service-links {
+    padding: 1rem;
+    margin: 1rem 0;
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    background: var(--mint);
+}
+
+.hospital-service-links .btn {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #075e60;
+    --bs-btn-border-color: #075e60;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #103f43;
+    --bs-btn-hover-border-color: #103f43;
+    --bs-btn-focus-shadow-rgb: 7, 94, 96;
+    border-radius: 24px;
+    font-weight: 700;
+}
+
+[data-bs-theme="dark"] .hospital-service-links .btn {
+    --bs-btn-color: #183c40;
+    --bs-btn-bg: var(--peach);
+    --bs-btn-border-color: var(--peach);
+    --bs-btn-hover-color: #183c40;
+    --bs-btn-hover-bg: #ffd5bb;
+    --bs-btn-hover-border-color: #ffd5bb;
+    --bs-btn-focus-shadow-rgb: 255, 188, 147;
+}
+
+.service-form { margin: 1rem 0; }
+.service-form h2 { margin-top: 0; }
+
+.service-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+    gap: .75rem;
+    margin-bottom: .8rem;
+}
+
+.service-fields label { display: block; }
+.service-fields label > :is(input, select) {
+    display: block;
+    width: 100%;
+}
+
+#service-editor {
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+}
+
+#service-table td { overflow-wrap: anywhere; }
+#service-table .service-actions { min-width: 125px; }
+#service-table .service-actions form { margin: 0; }
+#service-table .service-actions select { width: auto; min-height: 34px; }
