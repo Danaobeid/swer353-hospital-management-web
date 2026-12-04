@@ -426,7 +426,7 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
     <title>Medical Records</title>
 
-    <link rel="stylesheet" href="style.css">
+    <?php require __DIR__ . '/theme-head.php'; ?>
 
     <style>
 
@@ -458,10 +458,17 @@ $appointments = mysqli_stmt_get_result($appStmt);
         textarea {
             min-height: 90px;
             padding: 12px;
+            color: var(--ink);
+            background: var(--paper);
             border: 1px solid #9aadaa;
             border-radius: 8px;
             font: inherit;
             resize: vertical;
+        }
+
+        [data-bs-theme="dark"] .record-form textarea {
+            background: #0c2529;
+            border-color: #577e7d;
         }
 
         .table-container {

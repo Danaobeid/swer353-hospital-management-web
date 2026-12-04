@@ -254,7 +254,7 @@ if ($isAdmin && isset($_GET['edit'])) {
 
     <title>Doctors Management</title>
 
-    <link rel="stylesheet" href="style.css">
+    <?php require __DIR__ . '/theme-head.php'; ?>
 
     <style>
         .table-container {
