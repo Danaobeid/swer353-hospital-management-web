@@ -118,7 +118,7 @@ $availableDoctors = mysqli_query($conn, $doctorsSql);
     <body>
     <?php require __DIR__ . '/nav.php'; ?>
     <main>
-        <h1>Manage Users</h1>
+        <?php $screenHero = 'users'; require __DIR__ . '/screen-hero.php'; ?>
         <?php if ($notice !== ''): ?>
     <p role="status"><?= htmlspecialchars($notice) ?></p>
 <?php endif; ?>

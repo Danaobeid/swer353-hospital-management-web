@@ -530,3 +530,42 @@
 .record-actions a:hover {
     box-shadow: 0 0 0 2px #55b8a6;
 }
+/* Patient file illustration behind the existing heartbeat. */
+.clinical-monitor .clinical-file {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 9%;
+    width: min(35%, 7.5rem);
+    transform: translateY(-50%) rotate(-9deg);
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .55;
+}
+
+.clinical-monitor svg:not(.clinical-file),
+.clinical-monitor .monitor-caption {
+    position: relative;
+}
+
+.clinical-file-check {
+    stroke: #a7552b;
+    stroke-dasharray: 100;
+}
+
+[data-bs-theme="dark"] .clinical-file-check {
+    stroke: var(--peach);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .clinical-file-check {
+        animation: clinical-file-confirm 1.25s .2s ease-out both;
+    }
+}
+
+@keyframes clinical-file-confirm {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+}

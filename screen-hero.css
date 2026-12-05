@@ -1,0 +1,121 @@
+.screen-hero {
+    --hero-glow: rgb(77 176 165 / 24%);
+    --hero-warmth: rgb(255 190 152 / 29%);
+    --hero-accent: #a7552b;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(5rem, 18vw, 12rem);
+    align-items: center;
+    gap: clamp(.75rem, 3vw, 2rem);
+    min-height: 11.5rem;
+    margin: 0 0 1.65rem;
+    padding: clamp(1rem, 3.4vw, 2.6rem);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1.35rem;
+    background:
+        radial-gradient(ellipse at 94% 15%, var(--hero-glow), transparent 54%),
+        linear-gradient(120deg, var(--hero-warmth), var(--paper) 68%);
+}
+
+[data-bs-theme="dark"] .screen-hero {
+    --hero-glow: rgb(77 176 165 / 20%);
+    --hero-warmth: rgb(255 190 152 / 13%);
+    --hero-accent: var(--peach);
+}
+
+.screen-hero--departments,
+.screen-hero--appointments {
+    --hero-glow: rgb(77 176 165 / 32%);
+}
+
+[data-bs-theme="dark"] .screen-hero:is(.screen-hero--departments, .screen-hero--appointments) {
+    --hero-glow: rgb(77 176 165 / 27%);
+}
+
+.screen-hero--login,
+.screen-hero--reset-password {
+    grid-template-columns: minmax(0, 1fr) clamp(3.2rem, 12vw, 6.5rem);
+    min-height: 0;
+    padding: clamp(.9rem, 3vw, 1.4rem);
+}
+
+.screen-hero__text {
+    animation: screen-heading-in .45s ease-out both;
+}
+
+.screen-hero__text h1 {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.65rem, 4.2vw, 3.55rem);
+}
+
+.screen-hero__text h1::after {
+    width: 4rem;
+    background: linear-gradient(90deg, var(--teal), var(--peach));
+}
+
+.screen-hero__text p {
+    margin: .8rem 0 0;
+    color: var(--muted);
+}
+
+.screen-hero__art {
+    display: block;
+    width: 100%;
+    max-height: 11.5rem;
+    overflow: visible;
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: screen-art-in .55s ease-out both;
+}
+
+.screen-hero__orbit {
+    stroke-width: 1;
+    stroke-dasharray: 3 7;
+    opacity: .35;
+}
+
+.screen-hero__outline { opacity: .76; }
+
+.screen-hero__accent {
+    stroke: var(--hero-accent);
+    stroke-dasharray: 100;
+    animation: screen-accent-in 1.15s .12s ease-out both;
+}
+
+@keyframes screen-heading-in {
+    from { opacity: 0; transform: translateY(.45rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes screen-art-in {
+    from { opacity: 0; transform: translateY(.75rem) rotate(-7deg); }
+    to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@keyframes screen-accent-in {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .screen-hero__text,
+    .screen-hero__art,
+    .screen-hero__accent { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .screen-hero__orbit {
+        transform-origin: 90px 90px;
+        animation: screen-orbit 24s linear infinite;
+    }
+
+    @keyframes screen-orbit {
+        to { transform: rotate(360deg); }
+    }
+}
