@@ -505,7 +505,7 @@ $appointments = mysqli_stmt_get_result($appStmt);
 <?php require __DIR__ . '/nav.php'; ?>
 
 <main>
-
+   <?php require __DIR__ . '/hospital_services_links.php'; ?>
     <h1>Medical Records</h1>
 
     <?php if ($message): ?>
