@@ -497,6 +497,7 @@ $appointments = mysqli_stmt_get_result($appStmt);
         }
 
     </style>
+    <link rel="stylesheet" href="medical-records-enhancements.css">
 
 </head>
 
@@ -506,7 +507,109 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
 <main>
    <?php require __DIR__ . '/hospital_services_links.php'; ?>
-    <h1>Medical Records</h1>
+
+<section class="records-hero">
+
+    <div class="records-hero-content">
+
+        <span class="clinical-label">
+            CLINICAL MANAGEMENT
+        </span>
+
+        <h1>Medical Records</h1>
+
+        <p>
+            Manage patient medical histories,
+            clinical assessments and treatment plans.
+        </p>
+
+        <div class="clinical-indicator">
+            <span class="clinical-dot"></span>
+            Medical Records System
+        </div>
+
+    </div>
+
+    <div class="clinical-monitor" aria-hidden="true">
+
+        <svg viewBox="0 0 360 140">
+
+            <path class="monitor-track"
+                  d="M0 70 H50 L60 60 L70 70
+                     H100 L112 85 L125 15
+                     L138 125 L151 70 H185
+                     Q200 40 215 70 H250
+                     L260 60 L270 70 H360"/>
+
+            <path class="monitor-pulse"
+                  d="M0 70 H50 L60 60 L70 70
+                     H100 L112 85 L125 15
+                     L138 125 L151 70 H185
+                     Q200 40 215 70 H250
+                     L260 60 L270 70 H360"/>
+
+        </svg>
+
+        <span class="monitor-caption">
+            CLINICAL CARE
+        </span>
+
+    </div>
+
+</section>
+
+<div class="clinical-summary">
+
+    <article class="clinical-stat">
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="10" y="8" width="28" height="36" rx="4"/>
+            <rect x="17" y="4" width="14" height="8" rx="3"/>
+            <path d="M17 22 H31 M24 15 V29"/>
+            <path d="M17 35 H31"/>
+        </svg>
+
+        <div>
+            <span>Matching Medical Records</span>
+            <strong><?= mysqli_num_rows($records) ?></strong>
+        </div>
+
+    </article>
+
+    <article class="clinical-stat">
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="5" y="10" width="38" height="33" rx="5"/>
+            <path d="M5 20 H43 M15 5 V15 M33 5 V15"/>
+            <path d="M15 31 L21 37 L33 26"/>
+        </svg>
+
+        <div>
+            <span>Available Appointments</span>
+            <strong><?= mysqli_num_rows($appointments) ?></strong>
+        </div>
+
+    </article>
+
+    <article class="clinical-stat">
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 4 L41 11 V24
+                     C41 35 24 44 24 44
+                     C24 44 7 35 7 24 V11 Z"/>
+            <path d="M16 24 L22 30 L33 18"/>
+        </svg>
+
+        <div>
+            <span>Access Level</span>
+            <strong class="access-value">
+                <?= $isAdmin ? 'Administrator' : 'Doctor' ?>
+            </strong>
+        </div>
+
+    </article>
+
+</div>
 
     <?php if ($message): ?>
 
@@ -617,7 +720,18 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
         <div class="field">
 
-            <label for="Diagnosis">Diagnosis</label>
+
+<label for="Diagnosis" class="clinical-field-label">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/>
+        <path d="M15 15 L22 22"/>
+        <path d="M6 10 H14 M10 6 V14"/>
+    </svg>
+
+    Diagnosis
+
+</label>
 
             <textarea name="Diagnosis"
                       id="Diagnosis"
@@ -630,7 +744,17 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
         <div class="field">
 
-            <label for="Symptoms">Symptoms</label>
+
+<label for="Symptoms" class="clinical-field-label">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M1 12 H5 L8 5 L12 19
+                 L16 9 L19 12 H23"/>
+    </svg>
+
+    Symptoms
+
+</label>
 
             <textarea name="Symptoms"
                       id="Symptoms"
@@ -642,7 +766,19 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
         <div class="field">
 
-            <label for="Treatment">Treatment</label>
+
+<label for="Treatment" class="clinical-field-label">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g transform="rotate(-45 12 12)">
+            <rect x="7" y="2" width="10" height="20" rx="5"/>
+            <path d="M7 12 H17"/>
+        </g>
+    </svg>
+
+    Treatment
+
+</label>
 
             <textarea name="Treatment"
                       id="Treatment"
@@ -654,7 +790,17 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
         <div class="field full-width">
 
-            <label for="Notes">Notes</label>
+
+<label for="Notes" class="clinical-field-label">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="4" y="2" width="16" height="20" rx="3"/>
+        <path d="M8 7 H16 M8 12 H16 M8 17 H13"/>
+    </svg>
+
+    Notes
+
+</label>
 
             <textarea name="Notes"
                       id="Notes"
@@ -685,7 +831,27 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
     <!-- Medical Records Table -->
 
-    <h2>Medical Records List</h2>
+
+<div class="records-list-heading">
+
+    <div class="records-heading-icon">
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="10" y="8" width="28" height="36" rx="4"/>
+            <rect x="17" y="4" width="14" height="8" rx="3"/>
+            <path d="M16 22 H20 L23 16 L27 28 L30 22 H33"/>
+            <path d="M17 34 H31 M17 39 H27"/>
+        </svg>
+
+    </div>
+
+    <div>
+        <span class="clinical-label">PATIENT DOCUMENTATION</span>
+        <h2>Medical Records List</h2>
+        <p>Review and manage clinical documentation.</p>
+    </div>
+
+</div>
 
     <div class="table-container">
 
