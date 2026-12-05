@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <?php require __DIR__ . '/nav.php'; ?>
     <main>
-        <h1>Reset password</h1>
+        <?php $screenHero = 'reset-password'; require __DIR__ . '/screen-hero.php'; ?>
         <p>Account: <strong><?= htmlspecialchars($user['Username']) ?></strong></p>
 
         <?php if ($error !== ''): ?>

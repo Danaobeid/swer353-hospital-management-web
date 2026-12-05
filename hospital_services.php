@@ -47,7 +47,7 @@ $title = $titles[$service];
           data-delete="<?= (int) $isAdmin ?>">
         <?php require __DIR__ . '/hospital_services_links.php'; ?>
 
-        <h1><?= $title ?></h1>
+        <?php $screenHero = $service; require __DIR__ . '/screen-hero.php'; ?>
 
         <form id="service-search" class="service-form" aria-label="Search <?= $title ?>">
             <div id="service-filters" class="service-fields"></div>

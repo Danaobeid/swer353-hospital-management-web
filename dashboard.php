@@ -16,7 +16,7 @@ require_once __DIR__ . '/auth.php';
     <?php require __DIR__ . '/nav.php'; ?>
 
     <main>
-        <h1>Hospital Dashboard</h1>
+        <?php $screenHero = 'dashboard'; require __DIR__ . '/screen-hero.php'; ?>
         <p>Welcome, <?= htmlspecialchars($_SESSION['full_name']) ?></p>
         <p>Role: <?= htmlspecialchars($_SESSION['role']) ?></p>
 

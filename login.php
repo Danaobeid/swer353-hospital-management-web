@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <main>
         <?php require __DIR__ . '/theme-toggle.php'; ?>
-        <h1>Hospital Login</h1>
+        <?php $screenHero = 'login'; require __DIR__ . '/screen-hero.php'; ?>
 
         <?php if ($error !== ''): ?>
             <p role="alert"><?= htmlspecialchars($error) ?></p>
