@@ -10,7 +10,7 @@
     <title>Our Doctors</title>
 
     <?php require __DIR__ . '/theme-head.php'; ?>
-
+<link rel="stylesheet" href="hospital_services.css">
     <style>
         .doctors-grid {
             display: grid;
@@ -69,6 +69,7 @@
     <?php require __DIR__ . '/nav.php'; ?>
 
     <main>
+   <?php require __DIR__ . '/hospital_services_links.php'; ?>
 
         <h1>Our Doctors</h1>
 
@@ -77,22 +78,23 @@
             and explore their specializations.
         </p>
 
-        <label for="search">Search Doctors</label>
+     <div class="search-tools">
+    <label for="search">Search Doctors</label>
 
+    <div class="search-tools__row">
         <input type="text"
                id="search"
                placeholder="Name or specialization">
 
-        <button type="button" id="refreshBtn">
-            Refresh
-        </button>
-
-        <p id="status" role="status"></p>
-
-        <div id="doctorsList"
-             class="doctors-grid">
+        <div class="search-tools__actions">
+            <button type="button" id="refreshBtn">Refresh</button>
         </div>
+    </div>
+</div>
 
+<p id="status" role="status"></p>
+
+<div id="doctorsList" class="doctors-grid"></div>
     </main>
 
     <script>

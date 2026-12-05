@@ -252,10 +252,10 @@ if ($isAdmin && isset($_GET['edit'])) {
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
 
-    <title>Doctors Management</title>
+    <title>Doctors</title>
 
     <?php require __DIR__ . '/theme-head.php'; ?>
-
+<link rel="stylesheet" href="hospital_services.css">
     <style>
         .table-container {
             overflow-x: auto;
@@ -306,6 +306,7 @@ if ($isAdmin && isset($_GET['edit'])) {
     }
 }
     </style>
+    
 </head>
 
 <body>
@@ -313,8 +314,8 @@ if ($isAdmin && isset($_GET['edit'])) {
 <?php require __DIR__ . '/nav.php'; ?>
 
 <main>
-
-    <h1>Doctors Management</h1>
+  <?php require __DIR__ . '/hospital_services_links.php'; ?>
+    <h1>Doctors</h1>
 
     <?php if ($message): ?>
         <p class="success-message" role="status">
@@ -329,22 +330,22 @@ if ($isAdmin && isset($_GET['edit'])) {
     <?php endif; ?>
 
     <!-- Search Form -->
+<form method="get" action="doctors.php" class="search-tools">
+    <label for="search">Search Doctors</label>
 
-    <form method="get" action="doctors.php">
-
-        <label for="search">Search Doctors</label>
-
+    <div class="search-tools__row">
         <input type="text"
                id="search"
                name="search"
                placeholder="Doctor ID or Name"
                value="<?= h($search) ?>">
 
-        <button type="submit">Search</button>
-
-        <a href="doctors.php">Clear</a>
-
-    </form>
+        <div class="search-tools__actions">
+            <button type="submit">Search</button>
+            <a href="doctors.php">Clear</a>
+        </div>
+    </div>
+</form>
 
     <!-- Add and Edit Form -->
 
