@@ -4,3 +4,4 @@
 <link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="screen-hero.css?v=<?= filemtime(__DIR__ . '/screen-hero.css') ?>">
+<link rel="icon" type="image/jpeg" href="hospital-favicon.jpeg">
