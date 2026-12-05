@@ -299,7 +299,7 @@ td a {
 
 .search-tools__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+   grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: 14px;
 }

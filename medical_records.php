@@ -427,6 +427,7 @@ $appointments = mysqli_stmt_get_result($appStmt);
     <title>Medical Records</title>
 
     <?php require __DIR__ . '/theme-head.php'; ?>
+<link rel="stylesheet" href="hospital_services.css">
 
     <style>
 
@@ -525,21 +526,23 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
     <!-- Search -->
 
-    <form method="get" action="medical_records.php">
+    <!-- Search -->
+<form method="get" action="medical_records.php" class="search-tools">
+    <label for="search">Search Records</label>
 
-        <label for="search">Search Records</label>
-
+    <div class="search-tools__row">
         <input type="text"
                id="search"
                name="search"
                placeholder="Patient name, ID or Appointment ID"
                value="<?= h($search) ?>">
 
-        <button type="submit">Search</button>
-
-        <a href="medical_records.php">Clear</a>
-
-    </form>
+        <div class="search-tools__actions">
+            <button type="submit">Search</button>
+            <a href="medical_records.php">Clear</a>
+        </div>
+    </div>
+</form>
 
     <h2>
         <?= $editRecord ? 'Edit Medical Record'
