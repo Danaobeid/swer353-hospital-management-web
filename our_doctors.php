@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,48 +61,12 @@
             color: #b42318;
         }
 
-        .public-nav {
-            background: #103e43;
-            padding: 20px 10%;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .public-nav-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .public-nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .public-nav .login-link {
-            background: #ffbe98;
-            color: #103e43;
-            padding: 12px 22px;
-            border-radius: 25px;
-        }
     </style>
 </head>
 
 <body>
 
-    <header class="public-nav">
-        <a href="our_doctors.php">Hospital</a>
-
-        <div class="public-nav-actions">
-            <?php require __DIR__ . '/theme-toggle.php'; ?>
-            <a href="login.php" class="login-link">Login</a>
-        </div>
-    </header>
+    <?php require __DIR__ . '/nav.php'; ?>
 
     <main>
 
