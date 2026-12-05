@@ -1,0 +1,532 @@
+
+/* ========================================
+   MEDICAL RECORDS - CLINICAL DESIGN
+   ======================================== */
+
+/* Clinical hero */
+
+.records-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 35px;
+    margin: 20px 0 35px;
+    min-height: 230px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 90% 50%,
+            rgba(85, 184, 166, 0.18),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(255, 181, 138, 0.15),
+            transparent 50%
+        ),
+        var(--paper);
+}
+
+.records-hero-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.clinical-label {
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.records-hero h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 15px 0;
+    color: var(--teal-dark);
+}
+
+.records-hero h1::after {
+    display: none;
+}
+
+.records-hero p {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 440px;
+}
+
+/* Clinical indicator */
+
+.clinical-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 15px;
+    padding: 9px 14px;
+    border-radius: 30px;
+    background: var(--mint);
+    color: var(--teal-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.clinical-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #55b8a6;
+    box-shadow: 0 0 8px #55b8a6;
+}
+
+/* ECG monitor */
+
+.clinical-monitor {
+    position: relative;
+    width: 38%;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            rgba(85, 184, 166, 0.12) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(85, 184, 166, 0.12) 1px,
+            transparent 1px
+        );
+
+    background-size: 18px 18px;
+}
+
+.clinical-monitor svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.monitor-track,
+.monitor-pulse {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.monitor-track {
+    stroke: var(--teal);
+    opacity: 0.22;
+}
+
+.monitor-pulse {
+    stroke: #55b8a6;
+    stroke-dasharray: 130 1000;
+    stroke-dashoffset: 130;
+    filter: drop-shadow(0 0 5px #55b8a6);
+    animation: clinicalHeartbeat 3.5s linear infinite;
+}
+
+@keyframes clinicalHeartbeat {
+    from {
+        stroke-dashoffset: 130;
+    }
+
+    to {
+        stroke-dashoffset: -1000;
+    }
+}
+
+.monitor-caption {
+    display: block;
+    margin-top: 10px;
+    text-align: right;
+    color: var(--teal-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* Clinical form */
+
+.record-form {
+    position: relative;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.record-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        var(--teal),
+        #55b8a6,
+        #ffb58a
+    );
+}
+
+/* Individual clinical fields */
+
+.record-form .field {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(85, 184, 166, 0.035);
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.record-form .field:focus-within {
+    border-color: #55b8a6;
+    box-shadow: 0 0 0 3px rgba(85, 184, 166, 0.08);
+}
+
+.record-form label {
+    color: var(--teal-dark);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.record-form textarea {
+    min-height: 115px;
+    line-height: 1.7;
+}
+
+.record-form small {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Medical records table */
+
+.table-container {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.table-container table {
+    margin: 0;
+}
+
+.table-container th {
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.table-container td {
+    padding: 14px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.table-container tbody tr:hover {
+    background: rgba(85, 184, 166, 0.07);
+}
+
+/* Diagnosis column */
+
+.table-container td:nth-child(7) {
+    font-weight: 600;
+    color: var(--teal-dark);
+}
+
+/* Search field */
+
+#search:focus {
+    border-color: #55b8a6;
+    box-shadow: 0 0 0 4px rgba(85, 184, 166, 0.12);
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+
+    .records-hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 24px;
+    }
+
+    .clinical-monitor {
+        width: auto;
+    }
+
+    .record-form {
+        padding: 16px;
+    }
+
+    .record-form .field {
+        padding: 12px;
+        min-width: 0;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .monitor-pulse {
+        animation: none;
+        stroke-dasharray: none;
+        filter: none;
+    }
+
+    .record-form .field {
+        transition: none;
+    }
+}
+
+/* Clinical Summary Cards */
+
+.clinical-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.clinical-stat {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    overflow: hidden;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.clinical-stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(
+        #55b8a6,
+        #ffb58a
+    );
+}
+
+.clinical-stat svg {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.clinical-stat span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.clinical-stat strong {
+    display: block;
+    color: var(--teal-dark);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.clinical-stat .access-value {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.clinical-stat:hover {
+    border-color: #55b8a6;
+    box-shadow: 0 5px 20px rgba(85, 184, 166, 0.12);
+}
+
+@media (max-width: 800px) {
+    .clinical-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Medical field illustrations */
+
+.clinical-field-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.clinical-field-label svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: filter 0.3s ease,
+                stroke 0.3s ease;
+}
+
+.field:focus-within .clinical-field-label svg {
+    stroke: #55b8a6;
+    filter: drop-shadow(0 0 5px rgba(85, 184, 166, 0.6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clinical-field-label svg,
+    .clinical-stat {
+        transition: none;
+    }
+}
+
+/* Medical Records List Header */
+
+.records-list-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 40px 0 22px;
+}
+
+.records-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #075e63,
+        #55b8a6
+    );
+}
+
+.records-heading-icon svg {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: white;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.records-list-heading h2 {
+    margin: 6px 0;
+    color: var(--teal-dark);
+}
+
+.records-list-heading p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* Clinical table */
+
+.table-container {
+    background: var(--paper);
+}
+
+.table-container table {
+    min-width: 1000px;
+    border-collapse: collapse;
+}
+
+.table-container thead {
+    background: var(--mint);
+}
+
+.table-container th {
+    color: var(--teal-dark);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.table-container td {
+    font-size: 13px;
+    line-height: 1.7;
+    border-bottom: 1px solid var(--line);
+}
+
+/* Patient name */
+
+.table-container td:nth-child(3) {
+    font-weight: 700;
+    color: var(--teal-dark);
+}
+
+/* Clinical information */
+
+.table-container td:nth-child(n+6):nth-child(-n+9) {
+    min-width: 140px;
+    max-width: 260px;
+}
+
+/* Alternating rows */
+
+.table-container tbody tr:nth-child(even) {
+    background: rgba(85, 184, 166, 0.035);
+}
+
+.table-container tbody tr:hover {
+    background: rgba(85, 184, 166, 0.09);
+}
+
+/* Empty state */
+
+.table-container td[colspan="10"] {
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--teal-dark);
+}
+
+/* Record actions */
+
+.record-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.record-actions a {
+    padding: 7px 15px;
+    border-radius: 8px;
+    background: var(--mint);
+    color: var(--teal-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.record-actions a:hover {
+    box-shadow: 0 0 0 2px #55b8a6;
+}
