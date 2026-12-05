@@ -230,7 +230,28 @@
 
 .beth-weather__sun {
     right: 17%;
-    background: radial-gradient(circle at 35% 32%, #fffbd1, #ffd35d 56%, #ff994d);
+    background: radial-gradient(circle at 37% 34%,
+        #fffde9 0%, #fff2b1 30%, #ffcf66 68%, #f9a447 88%, #e08138 100%);
+    box-shadow: 0 0 10px rgb(255 240 172 / 80%),
+        0 0 28px 8px rgb(255 187 81 / 43%),
+        0 0 53px 15px rgb(255 163 72 / 21%);
+}
+
+.beth-weather__sun::before {
+    content: "";
+    position: absolute;
+    inset: -44%;
+    pointer-events: none;
+    background: repeating-conic-gradient(from 8deg,
+        transparent 0deg 7deg,
+        rgb(255 185 74 / 40%) 13deg,
+        rgb(255 217 125 / 63%) 17deg,
+        transparent 25deg 40deg);
+    -webkit-mask-image: radial-gradient(circle closest-side,
+        transparent 50%, #000 62%, rgb(0 0 0 / 45%) 81%, transparent 100%);
+    mask-image: radial-gradient(circle closest-side,
+        transparent 50%, #000 62%, rgb(0 0 0 / 45%) 81%, transparent 100%);
+    filter: blur(.8px);
 }
 
 .beth-weather__moon {
