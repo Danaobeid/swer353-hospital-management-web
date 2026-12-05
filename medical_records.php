@@ -497,8 +497,7 @@ $appointments = mysqli_stmt_get_result($appStmt);
         }
 
     </style>
-    <link rel="stylesheet" href="medical-records-enhancements.css?v=<?= filemtime(__DIR__ . '/medical-records-enhancements.css') ?>">
-
+<link rel="stylesheet" href="medical-records-enhancements.css?v=<?= filemtime(__DIR__ . '/medical-records-enhancements.css') ?>">
 </head>
 
 <body>
@@ -532,13 +531,12 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
     <div class="clinical-monitor" aria-hidden="true">
 
-        <svg class="clinical-file" viewBox="0 0 100 120" focusable="false">
-            <path d="M34 24H23a9 9 0 0 0-9 9v69a9 9 0 0 0 9 9h54a9 9 0 0 0 9-9V33a9 9 0 0 0-9-9H66"/>
-            <path d="M34 19h7a9 9 0 0 1 18 0h7v14H34Z"/>
-            <path d="M32 51h36M32 66h24"/>
-            <path class="clinical-file-check" pathLength="100" d="m34 87 10 10 22-22"/>
-        </svg>
-
+<svg class="clinical-file" viewBox="0 0 100 120" focusable="false">
+    <path d="M34 24H23a9 9 0 0 0-9 9v69a9 9 0 0 0 9 9h54a9 9 0 0 0 9-9V33a9 9 0 0 0-9-9H66"/>
+    <path d="M34 19h7a9 9 0 0 1 18 0h7v14H34Z"/>
+    <path d="M32 51h36M32 66h24"/>
+    <path class="clinical-file-check" pathLength="100" d="m34 87 10 10 22-22"/>
+</svg>
         <svg viewBox="0 0 360 140">
 
             <path class="monitor-track"

@@ -1,0 +1,508 @@
+
+/* OUR DOCTORS - Medical Design */
+
+.doctors-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* Doctor cards */
+
+.doctor-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 20px;
+    border-top: 0;
+    padding: 28px;
+    min-height: 240px;
+    background: var(--paper);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.doctor-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--teal),
+        #79c9b5,
+        #ffb58a
+    );
+}
+
+.doctor-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 12px 35px rgba(0, 100, 100, 0.12);
+}
+
+/* Doctor initials */
+
+.doctor-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    background: linear-gradient(
+        135deg,
+        #075e63,
+        #55b8a6
+    );
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Doctor information */
+
+.doctor-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.doctor-card p:first-of-type {
+    display: inline-block;
+    background: var(--mint);
+    color: var(--teal-dark);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.doctor-card p:last-of-type {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.doctor-card h2,
+.doctor-card p,
+.doctor-icon {
+    position: relative;
+    z-index: 2;
+}
+
+/* Anatomical illustrations */
+
+.medical-art {
+    position: absolute;
+    right: -10px;
+    top: 18px;
+    width: 150px;
+    height: 170px;
+    color: var(--teal);
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+    transition: opacity 0.5s ease;
+}
+
+.medical-art svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.doctor-card:hover .medical-art {
+    opacity: 0.42;
+}
+
+/* Medical scanning effect */
+
+.medical-art::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #55b8a6;
+    box-shadow: 0 0 15px 4px rgba(85, 184, 166, 0.5);
+    opacity: 0;
+}
+
+.doctor-card:hover .medical-art::after {
+    animation: medicalScan 2.8s ease-in-out infinite;
+}
+
+@keyframes medicalScan {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+/* Search field */
+
+#search {
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#search:focus {
+    border-color: #55b8a6;
+    box-shadow: 0 0 0 4px rgba(85, 184, 166, 0.12);
+}
+
+/* Results counter */
+
+#status:not(.error) {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: var(--mint);
+    color: var(--teal-dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .doctors-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .doctor-card {
+        padding: 22px;
+    }
+
+    .medical-art {
+        width: 120px;
+        height: 140px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .doctor-card,
+    .medical-art {
+        transition: none;
+    }
+
+    .doctor-card:hover .medical-art::after {
+        animation: none;
+    }
+}
+
+/* Refined anatomical card layout */
+
+.doctor-card {
+    min-height: 220px;
+    padding: 26px;
+}
+
+.medical-art {
+    right: 12px;
+    top: 18px;
+    width: 135px;
+    height: 145px;
+    opacity: 0.26;
+}
+
+.medical-art svg {
+    stroke-width: 1.6;
+}
+
+.doctor-card:hover .medical-art {
+    opacity: 0.55;
+}
+
+.doctor-card h2 {
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.doctor-card p:last-of-type {
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .medical-art {
+        width: 110px;
+        height: 125px;
+        right: 8px;
+    }
+}
+
+
+/* Medical Hero Section */
+
+.medical-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 240px;
+    padding: 35px 40px;
+    margin: 20px 0 35px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(85, 184, 166, 0.20),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 10% 100%,
+            rgba(255, 181, 138, 0.18),
+            transparent 50%
+        ),
+        var(--paper);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 65%;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.medical-hero h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    margin: 0 0 15px;
+    color: var(--teal-dark);
+}
+
+.medical-hero p {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 440px;
+}
+
+.hero-divider {
+    width: 85px;
+    height: 4px;
+    border-radius: 10px;
+    margin-top: 24px;
+
+    background: linear-gradient(
+        90deg,
+        #075e63,
+        #55b8a6,
+        #ffb58a
+    );
+}
+
+/* DNA Illustration */
+
+.dna-container {
+    position: absolute;
+    right: 45px;
+    top: 50%;
+    width: 150px;
+    height: 220px;
+    transform: translateY(-50%) rotate(25deg);
+    pointer-events: none;
+}
+
+.dna-helix {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.dna-rung {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: dnaRotate 5s linear infinite;
+}
+
+.dna-rung::before,
+.dna-rung::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.dna-rung::before {
+    left: 0;
+    background: #55b8a6;
+    box-shadow: 0 0 10px rgba(85, 184, 166, 0.5);
+}
+
+.dna-rung::after {
+    right: 0;
+    background: #ffb58a;
+    box-shadow: 0 0 10px rgba(255, 181, 138, 0.5);
+}
+
+.dna-rung span {
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #55b8a6,
+        rgba(85, 184, 166, 0.25),
+        #ffb58a
+    );
+}
+
+@keyframes dnaRotate {
+    0%, 100% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+
+    25% {
+        transform: scaleX(0.08);
+        opacity: 0.55;
+    }
+
+    50% {
+        transform: scaleX(-1);
+        opacity: 1;
+    }
+
+    75% {
+        transform: scaleX(-0.08);
+        opacity: 0.55;
+    }
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+
+    .medical-hero {
+        padding: 25px;
+        min-height: 210px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .dna-container {
+        right: -35px;
+        opacity: 0.12;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .dna-rung {
+        animation-play-state: paused;
+    }
+}
+
+/* Final hero polish */
+
+.medical-hero h1::after {
+    display: none;
+}
+
+/* Compact search layout */
+
+.search-tools__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-tools__row #search {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.search-tools__actions {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+#refreshBtn {
+    margin: 0;
+    min-height: 46px;
+}
+
+/* Reduce unnecessary spacing */
+
+#status {
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+.doctors-grid {
+    margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+    .search-tools__row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #refreshBtn {
+        width: 100%;
+    }
+}
+/* Maintain consistent card widths */
+
+.doctors-grid {
+    grid-template-columns:
+        repeat(auto-fill, minmax(280px, 1fr));
+}
+
+@media (max-width: 600px) {
+    .doctors-grid {
+        grid-template-columns: 1fr;
+    }
+}

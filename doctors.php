@@ -252,10 +252,10 @@ if ($isAdmin && isset($_GET['edit'])) {
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
 
-    <title>Doctors Management</title>
+    <title>Doctors</title>
 
     <?php require __DIR__ . '/theme-head.php'; ?>
-
+<link rel="stylesheet" href="hospital_services.css">
     <style>
         .table-container {
             overflow-x: auto;
@@ -306,6 +306,8 @@ if ($isAdmin && isset($_GET['edit'])) {
     }
 }
     </style>
+    <link rel="stylesheet" href="doctors-management.css">
+    
 </head>
 
 <body>
@@ -313,8 +315,135 @@ if ($isAdmin && isset($_GET['edit'])) {
 <?php require __DIR__ . '/nav.php'; ?>
 
 <main>
+  <?php require __DIR__ . '/hospital_services_links.php'; ?>
 
-    <h1>Doctors Management</h1>
+<section class="staff-hero">
+
+    <div class="staff-hero-content">
+
+        <span class="staff-label">
+            MEDICAL STAFF DIRECTORY
+        </span>
+
+        <h1>Doctors Management</h1>
+
+        <p>
+            Explore medical professionals,
+            specializations and hospital departments.
+        </p>
+
+        <div class="staff-divider"></div>
+
+    </div>
+
+    <div class="staff-art" aria-hidden="true">
+
+        <svg viewBox="0 0 240 220">
+
+            <circle class="medical-orbit"
+                    cx="120" cy="110" r="95"/>
+
+            <circle class="medical-orbit-inner"
+                    cx="120" cy="110" r="78"/>
+
+            <g class="stethoscope-art">
+
+                <path d="M65 45 V85
+                         C65 140 135 140 135 85
+                         V45"/>
+
+                <rect x="58" y="35"
+                      width="15" height="20" rx="5"/>
+
+                <rect x="128" y="35"
+                      width="15" height="20" rx="5"/>
+
+                <path d="M100 126 V155
+                         C100 200 175 200 175 155
+                         V125"/>
+
+                <circle cx="175" cy="110" r="16"/>
+
+                <circle cx="175" cy="110" r="8"
+                        class="medical-sensor"/>
+
+            </g>
+
+            <path class="staff-cross"
+                  d="M185 35 H195 V45 H205 V55
+                     H195 V65 H185 V55 H175 V45
+                     H185 Z"/>
+
+            <path class="staff-wave"
+                  d="M15 160 H35 L45 145 L55 180
+                     L65 160 H85"/>
+
+        </svg>
+
+    </div>
+
+</section>
+
+<div class="staff-summary">
+
+    <article class="staff-stat">
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="13" r="9"/>
+            <path d="M8 44 V34
+                     Q8 24 24 24
+                     Q40 24 40 34 V44 Z"/>
+            <path d="M24 29 V39 M19 34 H29"/>
+        </svg>
+
+        <div>
+            <span>Matching Doctors</span>
+            <strong><?= mysqli_num_rows($doctors) ?></strong>
+        </div>
+
+    </article>
+
+    <?php if ($isAdmin): ?>
+
+        <article class="staff-stat">
+
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="8" y="12"
+                      width="32" height="32" rx="3"/>
+                <path d="M24 2 V18 M16 10 H32"/>
+                <path d="M16 26 H20 M28 26 H32
+                         M16 34 H20 M28 34 H32"/>
+            </svg>
+
+            <div>
+                <span>Departments</span>
+                <strong><?= count($departments) ?></strong>
+            </div>
+
+        </article>
+
+    <?php endif; ?>
+
+    <article class="staff-stat">
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 4 L41 11 V24
+                     C41 35 24 44 24 44
+                     C24 44 7 35 7 24 V11 Z"/>
+            <path d="M16 24 L22 30 L33 18"/>
+        </svg>
+
+        <div>
+            <span>Access Level</span>
+
+            <strong class="staff-role">
+                <?= h($role) ?>
+            </strong>
+        </div>
+
+    </article>
+
+</div>
 
     <?php if ($message): ?>
         <p class="success-message" role="status">
@@ -329,22 +458,22 @@ if ($isAdmin && isset($_GET['edit'])) {
     <?php endif; ?>
 
     <!-- Search Form -->
+<form method="get" action="doctors.php" class="search-tools">
+    <label for="search">Search Doctors</label>
 
-    <form method="get" action="doctors.php">
-
-        <label for="search">Search Doctors</label>
-
+    <div class="search-tools__row">
         <input type="text"
                id="search"
                name="search"
                placeholder="Doctor ID or Name"
                value="<?= h($search) ?>">
 
-        <button type="submit">Search</button>
-
-        <a href="doctors.php">Clear</a>
-
-    </form>
+        <div class="search-tools__actions">
+            <button type="submit">Search</button>
+            <a href="doctors.php">Clear</a>
+        </div>
+    </div>
+</form>
 
     <!-- Add and Edit Form -->
 

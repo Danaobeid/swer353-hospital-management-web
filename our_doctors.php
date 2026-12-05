@@ -10,7 +10,7 @@
     <title>Our Doctors</title>
 
     <?php require __DIR__ . '/theme-head.php'; ?>
-
+<link rel="stylesheet" href="hospital_services.css">
     <style>
         .doctors-grid {
             display: grid;
@@ -62,6 +62,8 @@
         }
 
     </style>
+
+    <link rel="stylesheet" href="doctor-enhancements.css">
 </head>
 
 <body>
@@ -69,6 +71,16 @@
     <?php require __DIR__ . '/nav.php'; ?>
 
     <main>
+   <?php require __DIR__ . '/hospital_services_links.php'; ?>
+
+        
+<section class="medical-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            EXCELLENCE IN HEALTHCARE
+        </span>
 
         <h1>Our Doctors</h1>
 
@@ -77,24 +89,36 @@
             and explore their specializations.
         </p>
 
-        <label for="search">Search Doctors</label>
+        <div class="hero-divider"></div>
 
+    </div>
+
+    <div class="dna-container" aria-hidden="true">
+        <div class="dna-helix" id="dnaHelix"></div>
+    </div>
+
+</section>
+
+     <div class="search-tools">
+    <label for="search">Search Doctors</label>
+
+    <div class="search-tools__row">
         <input type="text"
                id="search"
                placeholder="Name or specialization">
 
-        <button type="button" id="refreshBtn">
-            Refresh
-        </button>
-
-        <p id="status" role="status"></p>
-
-        <div id="doctorsList"
-             class="doctors-grid">
+        <div class="search-tools__actions">
+            <button type="button" id="refreshBtn">Refresh</button>
         </div>
+    </div>
+</div>
 
+<p id="status" role="status"></p>
+
+<div id="doctorsList" class="doctors-grid"></div>
     </main>
 
+    <script src="medical-illustrations.js"></script>
     <script>
 
         let doctors = [];
@@ -194,12 +218,17 @@
                     'Department: ' +
                     doctor.DepartmentName;
 
-                card.append(
-                    icon,
-                    name,
-                    specialization,
-                    department
-                );
+              const medicalArt = createMedicalIllustration(
+    doctor.Specialization
+);
+
+card.append(
+    medicalArt,
+    icon,
+    name,
+    specialization,
+    department
+);
 
                 doctorsList.appendChild(card);
             });

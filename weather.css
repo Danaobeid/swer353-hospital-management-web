@@ -196,3 +196,142 @@
 @media (prefers-reduced-motion: reduce) {
     .beth-weather { --weather-motion: 0ms; transition-duration: 0ms; }
 }
+
+/* مشهد السماء داخل كرت الطقس */
+.beth-weather__scene {
+    overflow: hidden;
+    border-bottom-right-radius: inherit;
+}
+
+/* تلال بتغيب الشمس وراها */
+.beth-weather__scene::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    height: 28%;
+    background: linear-gradient(155deg, #60978b, #275d60);
+    clip-path: polygon(
+        0 100%, 0 82%, 22% 48%, 35% 64%,
+        59% 21%, 76% 47%, 89% 30%, 100% 45%, 100% 100%
+    );
+}
+
+.beth-weather[data-phase="night"] .beth-weather__scene::after {
+    background: linear-gradient(155deg, #365568, #142e42);
+}
+
+/* مسار مستقل للشمس والقمر عشان يبان الفرق بالموبايل */
+.beth-weather__sun,
+.beth-weather__moon {
+    top: 12%;
+    width: clamp(42px, 8vw, 92px);
+}
+
+.beth-weather__sun {
+    right: 17%;
+    background: radial-gradient(circle at 35% 32%, #fffbd1, #ffd35d 56%, #ff994d);
+}
+
+.beth-weather__moon {
+    right: 48%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .beth-weather {
+        --weather-motion: 2200ms;
+    }
+
+    /* ضوء الغروب متركّز في جهة الرسمة حتى تضلّ القراءة واضحة */
+    .beth-weather__scene::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        background: linear-gradient(
+            to bottom,
+            transparent 4%,
+            rgb(136 89 169 / 68%) 35%,
+            #f58468 70%,
+            #ffd079 95%
+        );
+    }
+
+    .beth-weather[data-phase="night"] .beth-weather__scene::before {
+        animation: weather-evening-sky 2400ms ease-in-out both;
+    }
+
+    .beth-weather[data-phase="night"] .beth-weather__sun {
+        animation: weather-sunset 1800ms ease-in both;
+    }
+
+    .beth-weather[data-phase="night"] .beth-weather__moon {
+        animation: weather-moonrise 1450ms 800ms ease-out both;
+    }
+
+    .beth-weather[data-phase="night"] .beth-weather__stars {
+        transition: opacity 1400ms 950ms ease, transform 1600ms 800ms ease;
+    }
+
+    .beth-weather[data-phase="day"] .beth-weather__sun {
+        animation: weather-sunrise 1900ms ease-out both;
+    }
+
+    .beth-weather[data-phase="day"] .beth-weather__moon {
+        transition: opacity 650ms ease-in, transform 800ms ease-in;
+        transform: translate(-12%, 90%) rotate(-24deg);
+    }
+
+    @keyframes weather-evening-sky {
+        0%   { opacity: 0; }
+        35%  { opacity: 0.95; }
+        65%  { opacity: 0.75; }
+        100% { opacity: 0; }
+    }
+
+    @keyframes weather-sunset {
+        0% {
+            top: 12%;
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+        55% {
+            top: 46%;
+            opacity: 1;
+            transform: translateX(-18%) scale(1.08);
+            box-shadow: 0 0 28px 10px rgb(255 153 74 / 65%);
+        }
+        100% {
+            top: 103%;
+            opacity: 0;
+            transform: translateX(-48%) scale(0.82);
+        }
+    }
+
+    @keyframes weather-moonrise {
+        from {
+            top: 100%;
+            opacity: 0;
+            transform: translateX(28%) rotate(-32deg);
+        }
+        to {
+            top: 12%;
+            opacity: 1;
+            transform: translateX(0) rotate(0);
+        }
+    }
+
+    @keyframes weather-sunrise {
+        from {
+            top: 103%;
+            opacity: 0;
+            transform: translateX(-48%) scale(0.82);
+        }
+        40% { opacity: 1; }
+        to {
+            top: 12%;
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+    }
+}
