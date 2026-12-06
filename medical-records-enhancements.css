@@ -589,3 +589,54 @@
     from { stroke-dashoffset: 100; }
     to { stroke-dashoffset: 0; }
 }
+
+/* Keep the medical records table readable */
+.table-container {
+    overflow-x: auto;
+}
+
+.table-container table {
+    min-width: 1250px;
+}
+
+/* Keep the date on one line */
+.table-container th:nth-child(5),
+.table-container td:nth-child(5) {
+    min-width: 120px;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+/* Give the Actions column enough space */
+.table-container th:last-child,
+.table-container td:last-child {
+    min-width: 180px;
+    white-space: nowrap;
+}
+
+/* Keep Edit and Delete beside each other */
+.record-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 165px;
+}
+
+.record-actions form {
+    margin: 0;
+}
+
+.record-actions a,
+.record-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: max-content;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    flex-shrink: 0;
+}

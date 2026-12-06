@@ -904,7 +904,9 @@ $appointments = mysqli_stmt_get_result($appStmt);
 
                     <td><?= h($record['DoctorName']) ?></td>
 
-                    <td><?= h($record['RecordDate']) ?></td>
+                   <td class="record-date">
+    <?= h(date('d M Y', strtotime($record['RecordDate']))) ?>
+</td>
 
                     <td><?= h($record['Symptoms']) ?></td>
 
