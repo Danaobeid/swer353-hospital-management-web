@@ -42,9 +42,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hospital Login</title>
     <?php require __DIR__ . '/theme-head.php'; ?>
+    <style>
+        .login-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            width: fit-content;
+            margin-bottom: .65rem;
+            padding: .4rem .75rem;
+            border: 1px solid currentColor;
+            border-radius: .65rem;
+            color: inherit;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .login-home-link:hover { text-decoration: underline; }
+    </style>
 </head>
 <body>
     <main>
+        <a class="login-home-link" href="index.php"><span aria-hidden="true">←</span> Hospital Home</a>
         <?php require __DIR__ . '/theme-toggle.php'; ?>
         <?php $screenHero = 'login'; require __DIR__ . '/screen-hero.php'; ?>
 
